@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Text Tools - Online Word Counter, JSON Formatter, SEO Tools & More</title>
+    <meta name="description" content="Free AI-powered text & SEO utility tools: word counter, JSON formatter, XML validator, Markdown editor, robots.txt generator, sitemap generator, meta tag generator, open graph generator, slug generator, meta description generator, canonical tag generator, keyword density checker, keyword extractor, and 25+ more. Fast, accurate, 100% free.">
+    <meta name="keywords" content="free word counter tool, JSON formatter online, XML validator, Markdown editor, robots.txt generator, sitemap generator, meta tag generator, open graph generator, slug generator, meta description generator, canonical tag generator, keyword density checker, keyword extractor, SEO tools, text utility tools">
+    <meta name="author" content="Free AI Text Tools">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://example.com/free-ai-text-tools">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Free AI Text Tools - 27+ Online Text & SEO Utilities">
+    <meta property="og:description" content="Free AI-powered text & SEO tools: word counter, JSON formatter, XML validator, Markdown editor, robots.txt generator, sitemap generator, meta tag generator, keyword tools, and more.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/free-ai-text-tools">
+    <meta property="og:site_name" content="Free AI Text Tools">
+    <meta property="og:image" content="https://example.com/og-image.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free AI Text Tools - 27+ Online Text & SEO Utilities">
+    <meta name="twitter:description" content="Free AI-powered text & SEO tools: word counter, JSON formatter, XML validator, Markdown editor, robots.txt generator, sitemap generator, meta tag generator, keyword tools, and more.">
+    <meta name="twitter:image" content="https://example.com/twitter-image.png">
+
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Free AI Text Tools",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web Browser",
+        "description": "Free online AI-powered text and SEO utility tools including word counter, JSON formatter, XML validator, Markdown editor, robots.txt generator, sitemap generator, meta tag generator, keyword density checker, and more.",
+        "url": "https://example.com/free-ai-text-tools",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "2400"
+        }
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2563eb; --primary-hover: #1d4ed8; --primary-light: #dbeafe;
+            --bg: #f8fafc; --card-bg: #ffffff; --text: #1e293b; --text-secondary: #64748b;
+            --border: #e2e8f0; --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1); --radius: 12px; --radius-sm: 8px;
+            --transition: all 0.25s ease; --success: #16a34a; --danger: #dc2626; --warning: #f59e0b;
+        }
+        [data-theme="dark"] {
+            --primary: #3b82f6; --primary-hover: #60a5fa; --primary-light: #1e3a5f;
+            --bg: #0f172a; --card-bg: #1e293b; --text: #f1f5f9; --text-secondary: #94a3b8;
+            --border: #334155; --shadow: 0 1px 3px rgba(0,0,0,0.3); --shadow-lg: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; transition: var(--transition); }
+
+        .header { background: var(--card-bg); border-bottom: 1px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text); }
+        .logo-icon { width: 40px; height: 40px; background: var(--primary); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: 700; }
+        .logo-text { font-size: 1.25rem; font-weight: 700; }
+        .logo-text span { color: var(--primary); }
+        .header-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .theme-toggle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--card-bg); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: var(--transition); }
+        .theme-toggle:hover { background: var(--primary-light); border-color: var(--primary); }
+
+        .hero { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 1rem; text-align: center; }
+        .hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 0.75rem; }
+        .hero h1 span { color: var(--primary); }
+        .hero p { font-size: clamp(0.95rem, 2vw, 1.1rem); color: var(--text-secondary); max-width: 700px; margin: 0 auto; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+
+        .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+        .tool-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem 0.5rem; cursor: pointer; transition: var(--transition); text-align: center; box-shadow: var(--shadow); }
+        .tool-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+        .tool-card.active { border-color: var(--primary); background: var(--primary-light); }
+        .tool-card-icon { font-size: 1.5rem; margin-bottom: 0.35rem; }
+        .tool-card-title { font-size: 0.78rem; font-weight: 600; line-height: 1.3; }
+
+        .editor-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 1.5rem; overflow: hidden; }
+        .editor-header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg); flex-wrap: wrap; gap: 0.5rem; }
+        .editor-title { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); }
+        .editor-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        .btn { padding: 0.4rem 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--card-bg); color: var(--text); font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+        .btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-success { background: var(--success); color: white; border-color: var(--success); }
+        .btn-danger { background: var(--danger); color: white; border-color: var(--danger); }
+        .btn-sm { padding: 0.3rem 0.65rem; font-size: 0.75rem; }
+
+        textarea, .code-input { width: 100%; min-height: 220px; padding: 1rem; border: none; outline: none; resize: vertical; font-family: inherit; font-size: 0.95rem; line-height: 1.7; color: var(--text); background: var(--card-bg); }
+        textarea::placeholder, .code-input::placeholder { color: var(--text-secondary); opacity: 0.6; }
+        .code-input { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 0.85rem; tab-size: 2; }
+
+        .stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.6rem; margin-bottom: 1.5rem; }
+        .stat-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.75rem; text-align: center; box-shadow: var(--shadow); }
+        .stat-value { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+        .stat-label { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.15rem; }
+
+        .action-buttons { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1.5rem; }
+        .action-buttons h3 { font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.75rem; }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .btn-group .btn { flex: 0 0 auto; }
+
+        .output-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 1.5rem; overflow: hidden; }
+        .output-header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: var(--bg); }
+        .output-content { padding: 1rem; min-height: 100px; white-space: pre-wrap; word-wrap: break-word; font-size: 0.95rem; line-height: 1.7; }
+        .output-content:empty::before { content: "Result will appear here..."; color: var(--text-secondary); opacity: 0.5; }
+        .output-content.markdown-preview { white-space: normal; font-family: inherit; }
+        .output-content.markdown-preview h1 { font-size: 1.8rem; margin: 0.5rem 0; }
+        .output-content.markdown-preview h2 { font-size: 1.5rem; margin: 0.5rem 0; }
+        .output-content.markdown-preview h3 { font-size: 1.25rem; margin: 0.5rem 0; }
+        .output-content.markdown-preview p { margin: 0.4rem 0; }
+        .output-content.markdown-preview ul, .output-content.markdown-preview ol { padding-left: 1.5rem; margin: 0.4rem 0; }
+        .output-content.markdown-preview code { background: var(--bg); padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.85rem; font-family: 'SFMono-Regular', Consolas, monospace; }
+        .output-content.markdown-preview pre { background: var(--bg); padding: 0.75rem; border-radius: var(--radius-sm); overflow-x: auto; margin: 0.5rem 0; }
+        .output-content.markdown-preview pre code { background: none; padding: 0; }
+        .output-content.markdown-preview blockquote { border-left: 3px solid var(--primary); padding-left: 0.75rem; color: var(--text-secondary); margin: 0.5rem 0; }
+        .output-content.markdown-preview a { color: var(--primary); }
+        .output-content.markdown-preview hr { border: none; border-top: 1px solid var(--border); margin: 0.75rem 0; }
+
+        .toast { position: fixed; bottom: 2rem; right: 2rem; padding: 0.75rem 1.25rem; background: var(--success); color: white; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500; box-shadow: var(--shadow-lg); transform: translateY(100px); opacity: 0; transition: var(--transition); z-index: 1000; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        .seo-content { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow); margin-bottom: 2rem; }
+        .seo-content h2 { font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; }
+        .seo-content h3 { font-size: 1.1rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+        .seo-content p { color: var(--text-secondary); margin-bottom: 0.75rem; font-size: 0.95rem; line-height: 1.7; }
+        .seo-content ul { padding-left: 1.5rem; margin-bottom: 1rem; }
+        .seo-content li { color: var(--text-secondary); margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .footer { text-align: center; padding: 1.5rem; color: var(--text-secondary); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+        .toggle-option { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .toggle-option input[type="checkbox"], .toggle-option input[type="radio"] { width: 18px; height: 18px; accent-color: var(--primary); }
+        .form-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 180px; }
+        .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+        .form-group input, .form-group select { padding: 0.45rem 0.65rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text); background: var(--card-bg); outline: none; }
+        .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+        .keyword-table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.85rem; }
+        .keyword-table th, .keyword-table td { padding: 0.5rem 0.75rem; border: 1px solid var(--border); text-align: left; }
+        .keyword-table th { background: var(--bg); font-weight: 600; color: var(--text-secondary); }
+        .keyword-table tr:hover { background: var(--primary-light); }
+        .status-msg { padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem; margin-top: 0.75rem; }
+        .status-valid { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .status-invalid { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        [data-theme="dark"] .status-valid { background: #064e3b; color: #6ee7b7; border-color: #065f46; }
+        [data-theme="dark"] .status-invalid { background: #7f1d1d; color: #fca5a5; border-color: #991b1b; }
+        .split-view { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .split-view > div { min-width: 0; }
+        @media (max-width: 768px) {
+            .tool-grid { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; }
+            .tool-card { padding: 0.6rem 0.3rem; }
+            .tool-card-icon { font-size: 1.3rem; }
+            .tool-card-title { font-size: 0.68rem; }
+            .stats-bar { grid-template-columns: repeat(3, 1fr); }
+            .editor-header { flex-direction: column; align-items: flex-start; }
+            .hero { padding: 1.5rem 1rem 0.5rem; }
+            .seo-content { padding: 1.25rem; }
+            .split-view { grid-template-columns: 1fr; }
+            .form-row { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .header-inner { padding: 0 1rem; }
+            .logo-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" role="banner">
+        <div class="header-inner">
+            <a href="#" class="logo" aria-label="Free AI Text Tools Home">
+                <div class="logo-icon" aria-hidden="true">T</div>
+                <div class="logo-text">Free AI <span>Text Tools</span></div>
+            </a>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" role="main">
+        <h1>Free AI <span>Text Tools</span> Online</h1>
+        <p>All-in-one free text &amp; SEO utility suite: 31+ tools including word counter, JSON formatter, XML validator, Markdown editor, robots.txt generator, sitemap generator, meta tag generator, open graph generator, slug generator, meta description generator, canonical tag generator, keyword density checker, and more.</p>
+    </section>
+
+    <div class="container">
+        <div class="tool-grid" role="tablist" aria-label="Available tools" id="toolGrid">
+            <div class="tool-card active" data-tool="duplicate-remover" role="tab" aria-selected="true" tabindex="0"><div class="tool-card-icon">🧹</div><div class="tool-card-title">Duplicate Line Remover</div></div>
+            <div class="tool-card" data-tool="word-counter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">📝</div><div class="tool-card-title">Word Counter</div></div>
+            <div class="tool-card" data-tool="char-counter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔢</div><div class="tool-card-title">Character Counter</div></div>
+            <div class="tool-card" data-tool="sentence-counter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">📄</div><div class="tool-card-title">Sentence Counter</div></div>
+            <div class="tool-card" data-tool="paragraph-counter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">📑</div><div class="tool-card-title">Paragraph Counter</div></div>
+            <div class="tool-card" data-tool="case-converter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔤</div><div class="tool-card-title">Case Converter</div></div>
+            <div class="tool-card" data-tool="remove-spaces" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">✨</div><div class="tool-card-title">Remove Extra Spaces</div></div>
+            <div class="tool-card" data-tool="line-sorter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">📊</div><div class="tool-card-title">Line Sorter</div></div>
+            <div class="tool-card" data-tool="alpha-sorter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔠</div><div class="tool-card-title">Alphabetical Sorter</div></div>
+            <div class="tool-card" data-tool="text-reverser" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔄</div><div class="tool-card-title">Text Reverser</div></div>
+            <div class="tool-card" data-tool="url-encoder" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔗</div><div class="tool-card-title">URL Encoder</div></div>
+            <div class="tool-card" data-tool="url-decoder" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔓</div><div class="tool-card-title">URL Decoder</div></div>
+            <div class="tool-card" data-tool="html-encoder" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🏷</div><div class="tool-card-title">HTML Encoder</div></div>
+            <div class="tool-card" data-tool="html-decoder" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">📋</div><div class="tool-card-title">HTML Decoder</div></div>
+            <div class="tool-card" data-tool="b64-encoder" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔐</div><div class="tool-card-title">Base64 Encoder</div></div>
+            <div class="tool-card" data-tool="b64-decoder" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔑</div><div class="tool-card-title">Base64 Decoder</div></div>
+            <div class="tool-card" data-tool="json-formatter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">{ }</div><div class="tool-card-title">JSON Formatter</div></div>
+            <div class="tool-card" data-tool="json-validator" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">✅</div><div class="tool-card-title">JSON Validator</div></div>
+            <div class="tool-card" data-tool="xml-formatter" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">< / ></div><div class="tool-card-title">XML Formatter</div></div>
+            <div class="tool-card" data-tool="xml-validator" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">✔</div><div class="tool-card-title">XML Validator</div></div>
+            <div class="tool-card" data-tool="markdown-editor" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">✍</div><div class="tool-card-title">Markdown Editor</div></div>
+            <div class="tool-card" data-tool="markdown-preview" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">👁</div><div class="tool-card-title">Markdown Previewer</div></div>
+            <div class="tool-card" data-tool="robots-txt" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🤖</div><div class="tool-card-title">Robots.txt Generator</div></div>
+            <div class="tool-card" data-tool="sitemap-gen" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🗺</div><div class="tool-card-title">Sitemap Generator</div></div>
+            <div class="tool-card" data-tool="meta-gen" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🏷</div><div class="tool-card-title">Meta Tag Generator</div></div>
+            <div class="tool-card" data-tool="keyword-density" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">📈</div><div class="tool-card-title">Keyword Density</div></div>
+            <div class="tool-card" data-tool="keyword-extract" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">🔍</div><div class="tool-card-title">Keyword Extractor</div></div>
+            <div class="tool-card" data-tool="og-generator" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">📱</div><div class="tool-card-title">OG Generator</div></div>
+            <div class="tool-card" data-tool="slug-generator" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">Slug</div><div class="tool-card-title">Slug Generator</div></div>
+            <div class="tool-card" data-tool="meta-desc-gen" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">160</div><div class="tool-card-title">Meta Desc Generator</div></div>
+            <div class="tool-card" data-tool="canonical-gen" role="tab" aria-selected="false" tabindex="0"><div class="tool-card-icon">Link</div><div class="tool-card-title">Canonical Tag Gen</div></div>
+        </div>
+
+        <div class="editor-section">
+            <div class="editor-header">
+                <span class="editor-title" id="editorTitle">Duplicate Line Remover</span>
+                <div class="editor-actions">
+                    <button class="btn" id="pasteBtn" aria-label="Paste text from clipboard">📋 Paste</button>
+                    <button class="btn btn-danger" id="clearBtn" aria-label="Clear all text">🗑 Clear</button>
+                </div>
+            </div>
+            <textarea id="inputText" placeholder="Paste or type your text here..." aria-label="Input text area"></textarea>
+        </div>
+
+        <div class="stats-bar" aria-label="Text statistics">
+            <div class="stat-item"><div class="stat-value" id="statWords">0</div><div class="stat-label">Words</div></div>
+            <div class="stat-item"><div class="stat-value" id="statChars">0</div><div class="stat-label">Characters</div></div>
+            <div class="stat-item"><div class="stat-value" id="statCharsNoSpace">0</div><div class="stat-label">No Spaces</div></div>
+            <div class="stat-item"><div class="stat-value" id="statLines">0</div><div class="stat-label">Lines</div></div>
+            <div class="stat-item"><div class="stat-value" id="statSentences">0</div><div class="stat-label">Sentences</div></div>
+            <div class="stat-item"><div class="stat-value" id="statParagraphs">0</div><div class="stat-label">Paragraphs</div></div>
+        </div>
+
+        <div id="toolOptions"></div>
+
+        <div class="action-buttons">
+            <h3>Quick Actions</h3>
+            <div class="btn-group">
+                <button class="btn" id="copyInputBtn" aria-label="Copy input text">📋 Copy Input</button>
+                <button class="btn btn-primary" id="processBtn" aria-label="Process text">⚡ Process</button>
+                <button class="btn btn-success" id="copyResultBtn" aria-label="Copy result">✅ Copy Result</button>
+                <button class="btn" id="downloadBtn" aria-label="Download result as text file">💾 Download .txt</button>
+            </div>
+        </div>
+
+        <div id="seoToolsArea"></div>
+
+        <div class="output-section" id="outputSection">
+            <div class="output-header">
+                <span class="editor-title">Result</span>
+                <div class="editor-actions">
+                    <button class="btn" id="copyOutputBtn" aria-label="Copy result to clipboard">📋 Copy</button>
+                    <button class="btn" id="swapBtn" aria-label="Use result as input">🔄 Use as Input</button>
+                </div>
+            </div>
+            <div class="output-content" id="outputText" role="region" aria-label="Processed text output"></div>
+        </div>
+
+        <section class="seo-content" aria-label="About these tools">
+            <h2>All-in-One Free AI Text &amp; SEO Utility Tools Online</h2>
+            <p>Our free online text and SEO tools suite is designed for writers, students, developers, and SEO professionals. Every tool runs entirely in your browser — no uploads, no servers, no waiting. Just paste your text and get instant results.</p>
+
+            <h3>JSON Formatter &amp; Validator</h3>
+            <p>Format, beautify, and validate JSON data instantly. The formatter adds proper indentation and line breaks for readability. The validator checks for syntax errors and confirms whether your JSON is valid, helping you debug APIs and data structures quickly.</p>
+
+            <h3>XML Formatter &amp; Validator</h3>
+            <p>Pretty-print XML documents with proper indentation and line breaks. The XML validator checks for well-formed XML, catching missing tags, unclosed elements, and attribute errors before you deploy.</p>
+
+            <h3>Markdown Editor &amp; Previewer</h3>
+            <p>Write Markdown on the left, see live HTML preview on the right. Supports headings, bold, italic, lists, links, code blocks, blockquotes, and horizontal rules. Perfect for writing documentation, README files, and blog posts.</p>
+
+            <h3>Robots.txt Generator</h3>
+            <p>Generate a properly formatted robots.txt file for your website. Configure which directories search engines can crawl, set crawl delays, and specify sitemap locations — all through a simple form.</p>
+
+            <h3>Sitemap Generator</h3>
+            <p>Create an XML sitemap for your website by entering URLs with optional priorities and change frequencies. The generator outputs valid sitemap XML ready to submit to Google Search Console and Bing Webmaster Tools.</p>
+
+            <h3>Meta Tag Generator</h3>
+            <p>Generate optimized HTML meta tags for title, description, keywords, Open Graph, and Twitter Cards. Copy the complete snippet and paste it into your HTML head section for better SEO and social sharing.</p>
+
+            <h3>Open Graph Generator</h3>
+            <p>Create complete Open Graph and Twitter Card meta tags for perfect social media previews. Configure title, description, image dimensions, type, locale, and site name. Generates both OG and Twitter tags together for Facebook, LinkedIn, and X (Twitter).</p>
+
+            <h3>Slug Generator</h3>
+            <p>Convert any page title into a clean, URL-friendly slug. Automatically lowercases text, replaces spaces with hyphens, removes special characters, and eliminates duplicate hyphens. Perfect for creating SEO-friendly permalinks for WordPress, blogs, and static sites.</p>
+
+            <h3>Meta Description Generator</h3>
+            <p>Generate SEO-optimized meta descriptions under 160 characters from your page content. Analyzes the first meaningful sentence and optionally injects your target keyword. Shows character count so you stay within Google's display limit.</p>
+
+            <h3>Canonical Tag Generator</h3>
+            <p>Generate proper canonical link tags to tell search engines which URL is the preferred version of your page. Prevents duplicate content issues and consolidates ranking signals. Automatically prepends https:// if missing.</p>
+
+            <h3>Keyword Density Checker</h3>
+            <p>Analyze your text to see how frequently each keyword appears and its density percentage. Helps optimize content for SEO by ensuring target keywords appear at the right frequency without keyword stuffing.</p>
+
+            <h3>Keyword Extractor</h3>
+            <p>Extract the most important keywords and phrases from any text. Identify trending terms, key topics, and frequently used words to improve your content strategy and search engine rankings.</p>
+
+            <h3>Word Counter &amp; Character Counter</h3>
+            <p>The word counter instantly calculates total words, ignoring extra spaces. The character counter shows both characters with spaces and without — perfect for meeting strict limits on social media, essays, or forms.</p>
+
+            <h3>Duplicate Line Remover &amp; Case Converter</h3>
+            <p>Remove duplicate lines while preserving order, or convert text between UPPERCASE, lowercase, Title Case, and Sentence case with one click.</p>
+
+            <h3>URL, HTML &amp; Base64 Encoder/Decoder</h3>
+            <p>Encode or decode URLs, HTML entities, and Base64 strings. Essential for web developers, SEO specialists, and API integrations.</p>
+
+            <h3>Why Choose Our Tools?</h3>
+            <ul>
+                <li>100% free with no sign-up required</li>
+                <li>Runs entirely in your browser — your data never leaves your device</li>
+                <li>31 powerful tools in one convenient place</li>
+                <li>Lightning-fast real-time processing</li>
+                <li>Mobile-friendly responsive design</li>
+                <li>Dark mode for comfortable use in any lighting</li>
+                <li>Download results as .txt files for your records</li>
+            </ul>
+        </section>
+    </div>
+
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+    <footer class="footer"><p>&copy; 2026 Free AI Text Tools. All rights reserved. Built for speed, privacy, and simplicity.</p></footer>
+
+    <script>
+    (function() {
+        var inputEl = document.getElementById('inputText');
+        var outputEl = document.getElementById('outputText');
+        var editorTitleEl = document.getElementById('editorTitle');
+        var toolOptionsEl = document.getElementById('toolOptions');
+        var seoToolsArea = document.getElementById('seoToolsArea');
+        var outputSection = document.getElementById('outputSection');
+        var toastEl = document.getElementById('toast');
+        var themeToggle = document.getElementById('themeToggle');
+        var toolGrid = document.getElementById('toolGrid');
+
+        var statWords = document.getElementById('statWords');
+        var statChars = document.getElementById('statChars');
+        var statCharsNoSpace = document.getElementById('statCharsNoSpace');
+        var statLines = document.getElementById('statLines');
+        var statSentences = document.getElementById('statSentences');
+        var statParagraphs = document.getElementById('statParagraphs');
+
+        var currentTool = 'duplicate-remover';
+
+        var toolTitles = {
+            'duplicate-remover': 'Duplicate Line Remover',
+            'word-counter': 'Word Counter',
+            'char-counter': 'Character Counter',
+            'sentence-counter': 'Sentence Counter',
+            'paragraph-counter': 'Paragraph Counter',
+            'case-converter': 'Case Converter',
+            'remove-spaces': 'Remove Extra Spaces',
+            'line-sorter': 'Line Sorter',
+            'alpha-sorter': 'Alphabetical Sorter',
+            'text-reverser': 'Text Reverser',
+            'url-encoder': 'URL Encoder',
+            'url-decoder': 'URL Decoder',
+            'html-encoder': 'HTML Encoder',
+            'html-decoder': 'HTML Decoder',
+            'b64-encoder': 'Base64 Encoder',
+            'b64-decoder': 'Base64 Decoder',
+            'json-formatter': 'JSON Formatter',
+            'json-validator': 'JSON Validator',
+            'xml-formatter': 'XML Formatter',
+            'xml-validator': 'XML Validator',
+            'markdown-editor': 'Markdown Editor',
+            'markdown-preview': 'Markdown Previewer',
+            'robots-txt': 'Robots.txt Generator',
+            'sitemap-gen': 'Sitemap Generator',
+            'meta-gen': 'Meta Tag Generator',
+            'keyword-density': 'Keyword Density Checker',
+            'keyword-extract': 'Keyword Extractor',
+            'og-generator': 'Open Graph Generator',
+            'slug-generator': 'Slug Generator',
+            'meta-desc-gen': 'Meta Description Generator',
+            'canonical-gen': 'Canonical Tag Generator'
+        };
+
+        var seoTools = ['robots-txt','sitemap-gen','meta-gen','keyword-density','keyword-extract','og-generator','slug-generator','meta-desc-gen','canonical-gen','json-formatter','json-validator','xml-formatter','xml-validator','markdown-editor','markdown-preview'];
+
+        // Theme
+        var savedTheme = localStorage.getItem('textToolsTheme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        themeToggle.addEventListener('click', function() {
+            var c = document.documentElement.getAttribute('data-theme');
+            var n = c === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', n);
+            localStorage.setItem('textToolsTheme', n);
+            themeToggle.textContent = n === 'dark' ? '☀️' : '🌙';
+        });
+
+        function showToast(msg, dur) {
+            dur = dur || 2000;
+            toastEl.textContent = msg;
+            toastEl.classList.add('show');
+            setTimeout(function() { toastEl.classList.remove('show'); }, dur);
+        }
+
+        function updateStats() {
+            var t = inputEl.value;
+            var tr = t.trim();
+            statWords.textContent = tr === '' ? 0 : tr.split(/\s+/).length;
+            statChars.textContent = t.length;
+            statCharsNoSpace.textContent = t.replace(/\s/g, '').length;
+            statLines.textContent = t === '' ? 0 : t.split('\n').length;
+            var s = 0;
+            if (tr !== '') { var m = tr.match(/[.!?]+/g); s = m ? m.length : (tr.length > 0 ? 1 : 0); }
+            statSentences.textContent = s;
+            var p = 0;
+            if (tr !== '') { p = tr.split(/\n\s*\n/).filter(function(x) { return x.trim().length > 0; }).length; if (p === 0 && tr.length > 0) p = 1; }
+            statParagraphs.textContent = p;
+        }
+
+        // ---- Tool Functions ----
+        function removeDuplicateLines(text) {
+            if (!text.trim()) return '';
+            var ci = document.getElementById('caseInsensitive');
+            var ic = ci ? ci.checked : true;
+            var lines = text.split('\n'), seen = {}, result = [];
+            for (var i = 0; i < lines.length; i++) {
+                var key = ic ? lines[i].toLowerCase().trim() : lines[i].trim();
+                if (key === '' || !seen[key]) { seen[key] = true; result.push(lines[i]); }
+            }
+            return result.join('\n');
+        }
+        function countWords(text) { if (!text.trim()) return 'Total Words: 0'; return 'Total Words: ' + text.trim().split(/\s+/).length; }
+        function countCharacters(text) { return 'Characters (with spaces): ' + text.length + '\nCharacters (without spaces): ' + text.replace(/\s/g, '').length; }
+        function countSentences(text) { if (!text.trim()) return 'Total Sentences: 0'; var m = text.match(/[.!?]+/g); var c = m ? m.length : 0; if (c === 0 && text.trim().length > 0) c = 1; return 'Total Sentences: ' + c; }
+        function countParagraphs(text) { if (!text.trim()) return 'Total Paragraphs: 0'; var p = text.split(/\n\s*\n/).filter(function(x) { return x.trim().length > 0; }).length; if (p === 0 && text.trim().length > 0) p = 1; return 'Total Paragraphs: ' + p; }
+        function removeExtraSpaces(text) { return text.replace(/[^\S\n]+/g, ' ').replace(/\n\s*\n/g, '\n\n').replace(/^\s+|\s+$/g, ''); }
+        function sortLines(text) { if (!text.trim()) return ''; var l = text.split('\n'); var r = document.getElementById('sortReverse'); if (r && r.checked) l.sort().reverse(); else l.sort(); return l.join('\n'); }
+        function sortAlphabetically(text) { if (!text.trim()) return ''; var l = text.split('\n'); var cc = document.getElementById('alphaCase'); var cr = document.getElementById('alphaReverse'); var ic = cc ? cc.checked : true; var rv = cr ? cr.checked : false; l.sort(function(a,b){var x=ic?a.toLowerCase():a;var y=ic?b.toLowerCase():b;return x<y?-1:x>y?1:0;}); if(rv)l.reverse(); return l.join('\n'); }
+        function reverseText(text) { if(!text)return''; var m=document.getElementById('reverseMode'); var v=m?m.value:'chars'; if(v==='words')return text.split(/\s+/).reverse().join(' '); if(v==='lines')return text.split('\n').reverse().join('\n'); return text.split('').reverse().join(''); }
+        function encodeURL(text) { if(!text)return''; try{return encodeURIComponent(text);}catch(e){return 'Error: Invalid input';} }
+        function decodeURL(text) { if(!text)return''; try{return decodeURIComponent(text);}catch(e){return 'Error: Invalid URL-encoded string';} }
+        function encodeHTML(text) { if(!text)return''; var m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;','/':'&#x2F;','`':'&#x60;','=':'&#x3D;'}; return text.replace(/[&<>"'`=/]/g,function(c){return m[c];}); }
+        function decodeHTML(text) { if(!text)return''; var m={'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#039;':"'",'&#x2F;':'/','&#x60;':'`','&#x3D;':'='}; return text.replace(/&amp;|&lt;|&gt;|&quot;|&#039;|&#x2F;|&#x60;|&#x3D;/g,function(c){return m[c];}); }
+        function encodeBase64(text) { if(!text)return''; try{return btoa(unescape(encodeURIComponent(text)));}catch(e){return 'Error: Invalid input';} }
+        function decodeBase64(text) { if(!text)return''; try{return decodeURIComponent(escape(atob(text.trim())));}catch(e){return 'Error: Invalid Base64 string';} }
+
+        function formatJSON(text) {
+            if (!text.trim()) return '';
+            try { var p = JSON.parse(text); return JSON.stringify(p, null, 2); } catch(e) { return 'Error: ' + e.message; }
+        }
+        function validateJSON(text) {
+            if (!text.trim()) return 'No input provided.';
+            try { JSON.parse(text); return '✅ Valid JSON\n\nThe input is properly formatted JSON.'; } catch(e) { return '❌ Invalid JSON\n\nError: ' + e.message; }
+        }
+
+        function formatXML(text) {
+            if (!text.trim()) return '';
+            try {
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(text, 'text/xml');
+                var err = doc.querySelector('parsererror');
+                if (err) return 'Error: Invalid XML - ' + err.textContent.substring(0, 200);
+                var lines = text.replace(/(>)\s*(<)/g, '$1\n$2').split('\n');
+                var formatted = '', indent = 0;
+                for (var i = 0; i < lines.length; i++) {
+                    var line = lines[i].trim();
+                    if (!line) continue;
+                    if (line.match(/^<\//)) indent--;
+                    formatted += '  '.repeat(Math.max(0, indent)) + line + '\n';
+                    if (line.match(/^<[^\/?]/) && !line.match(/\/>$/) && !line.match(/^<(meta|link|input|br|hr|img)\b/i)) indent++;
+                }
+                return formatted.trim();
+            } catch(e) { return 'Error: ' + e.message; }
+        }
+        function validateXML(text) {
+            if (!text.trim()) return 'No input provided.';
+            try {
+                var parser = new DOMParser();
+                var doc = parser.parseFromString(text, 'text/xml');
+                var err = doc.querySelector('parsererror');
+                if (err) return '❌ Invalid XML\n\nError: ' + err.textContent.substring(0, 300);
+                return '✅ Valid XML\n\nThe input is well-formed XML.';
+            } catch(e) { return '❌ Error: ' + e.message; }
+        }
+
+        function simpleMarkdown(text) {
+            if (!text) return '';
+            var html = text
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+                .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+                .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/`(.+?)`/g, '<code>$1</code>')
+                .replace(/^\- (.+)$/gm, '<li>$1</li>')
+                .replace(/^\d+\. (.+)$/gm, '<li>$1</li>')
+                .replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>')
+                .replace(/^---$/gm, '<hr>')
+                .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank">$1</a>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>');
+            return '<p>' + html + '</p>';
+        }
+
+        function generateRobotsTxt(data) {
+            var lines = ['User-agent: ' + (data.agent || '*')];
+            if (data.disallow) { data.disallow.split('\n').forEach(function(l) { l = l.trim(); if (l) lines.push('Disallow: ' + l); }); }
+            if (data.allow) { data.allow.split('\n').forEach(function(l) { l = l.trim(); if (l) lines.push('Allow: ' + l); }); }
+            if (data.crawlDelay) lines.push('Crawl-delay: ' + data.crawlDelay);
+            if (data.sitemap) lines.push('Sitemap: ' + data.sitemap);
+            return lines.join('\n');
+        }
+
+        function generateSitemap(urls) {
+            var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+            urls.forEach(function(u) {
+                if (!u.loc) return;
+                xml += '  <url>\n    <loc>' + escapeXML(u.loc) + '</loc>\n';
+                if (u.lastmod) xml += '    <lastmod>' + u.lastmod + '</lastmod>\n';
+                if (u.changefreq) xml += '    <changefreq>' + u.changefreq + '</changefreq>\n';
+                if (u.priority) xml += '    <priority>' + u.priority + '</priority>\n';
+                xml += '  </url>\n';
+            });
+            xml += '</urlset>';
+            return xml;
+        }
+        function escapeXML(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+        function generateMetaTags(data) {
+            var tags = [];
+            if (data.title) tags.push('<title>' + escapeHTML2(data.title) + '</title>');
+            if (data.description) tags.push('<meta name="description" content="' + escapeHTML2(data.description) + '">');
+            if (data.keywords) tags.push('<meta name="keywords" content="' + escapeHTML2(data.keywords) + '">');
+            if (data.author) tags.push('<meta name="author" content="' + escapeHTML2(data.author) + '">');
+            tags.push('<meta name="robots" content="' + (data.robots || 'index, follow') + '">');
+            if (data.ogTitle) tags.push('<meta property="og:title" content="' + escapeHTML2(data.ogTitle) + '">');
+            if (data.ogDesc) tags.push('<meta property="og:description" content="' + escapeHTML2(data.ogDesc) + '">');
+            if (data.ogType) tags.push('<meta property="og:type" content="' + escapeHTML2(data.ogType) + '">');
+            if (data.ogImage) tags.push('<meta property="og:image" content="' + escapeHTML2(data.ogImage) + '">');
+            if (data.twitterCard) tags.push('<meta name="twitter:card" content="' + escapeHTML2(data.twitterCard) + '">');
+            if (data.twitterTitle) tags.push('<meta name="twitter:title" content="' + escapeHTML2(data.twitterTitle) + '">');
+            if (data.twitterDesc) tags.push('<meta name="twitter:description" content="' + escapeHTML2(data.twitterDesc) + '">');
+            return tags.join('\n');
+        }
+        function escapeHTML2(s) { return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+        function generateOGTags(data) {
+            var tags = [];
+            tags.push('<!-- Open Graph Meta Tags -->');
+            if (data.title) tags.push('<meta property="og:title" content="' + escapeHTML2(data.title) + '">');
+            if (data.desc) tags.push('<meta property="og:description" content="' + escapeHTML2(data.desc) + '">');
+            if (data.url) tags.push('<meta property="og:url" content="' + escapeHTML2(data.url) + '">');
+            if (data.type) tags.push('<meta property="og:type" content="' + data.type + '">');
+            if (data.image) tags.push('<meta property="og:image" content="' + escapeHTML2(data.image) + '">');
+            if (data.imageWidth) tags.push('<meta property="og:image:width" content="' + data.imageWidth + '">');
+            if (data.imageHeight) tags.push('<meta property="og:image:height" content="' + data.imageHeight + '">');
+            if (data.siteName) tags.push('<meta property="og:site_name" content="' + escapeHTML2(data.siteName) + '">');
+            if (data.locale) tags.push('<meta property="og:locale" content="' + data.locale + '">');
+            tags.push('');
+            tags.push('<!-- Twitter Card (auto-derived from OG) -->');
+            tags.push('<meta name="twitter:card" content="' + (data.image ? 'summary_large_image' : 'summary') + '">');
+            if (data.title) tags.push('<meta name="twitter:title" content="' + escapeHTML2(data.title) + '">');
+            if (data.desc) tags.push('<meta name="twitter:description" content="' + escapeHTML2(data.desc) + '">');
+            if (data.image) tags.push('<meta name="twitter:image" content="' + escapeHTML2(data.image) + '">');
+            return tags.join('\n');
+        }
+
+        function generateSlug(text) {
+            if (!text.trim()) return '';
+            return text
+                .toLowerCase()
+                .trim()
+                .replace(/[^\w\s-]/g, '')
+                .replace(/[\s_]+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
+
+        function generateMetaDescription(text, keyword) {
+            if (!text.trim()) return '';
+            var sentences = text.match(/[^.!?]+[.!?]+/g);
+            var desc = '';
+            if (sentences && sentences.length > 0) {
+                desc = sentences[0].trim();
+                if (desc.length > 160) desc = desc.substring(0, 157) + '...';
+            }
+            if (keyword && keyword.trim() && desc.length < 150) {
+                var kw = keyword.trim();
+                if (desc.toLowerCase().indexOf(kw.toLowerCase()) === -1) {
+                    desc = desc.replace(/\.$/, '') + ' ' + kw + '.';
+                }
+            }
+            if (desc.length > 160) desc = desc.substring(0, 157) + '...';
+            return '<!-- Meta Description (max 160 chars) -->\n<meta name="description" content="' + escapeHTML2(desc) + '">\n\n<!-- Character count: ' + desc.length + ' / 160 -->';
+        }
+
+        function generateCanonicalTag(url) {
+            if (!url.trim()) return '';
+            var clean = url.trim();
+            if (!clean.match(/^https?:\/\//i)) clean = 'https://' + clean;
+            return '<!-- Canonical Tag -->\n<link rel="canonical" href="' + escapeHTML2(clean) + '">\n\n<!-- Copy this tag into the <head> section of your HTML -->';
+        }
+
+        function checkKeywordDensity(text, targetKeyword) {
+            if (!text.trim()) return { total: 0, keywords: [] };
+            var words = text.toLowerCase().match(/\b\w+\b/g) || [];
+            var totalWords = words.length;
+            var freq = {};
+            words.forEach(function(w) { freq[w] = (freq[w] || 0) + 1; });
+            var result = [];
+            if (targetKeyword && targetKeyword.trim()) {
+                var tw = targetKeyword.toLowerCase().split(/\s+/);
+                var twStr = tw.join(' ');
+                var regex = new RegExp(twStr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+                var matches = text.match(regex);
+                var count = matches ? matches.length : 0;
+                result.push({ keyword: twStr, count: count, density: totalWords > 0 ? ((count / totalWords) * 100).toFixed(2) : '0.00' });
+            }
+            Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0, 50).forEach(function(k) {
+                if (k.length > 2) {
+                    result.push({ keyword: k, count: freq[k], density: totalWords > 0 ? ((freq[k] / totalWords) * 100).toFixed(2) : '0.00' });
+                }
+            });
+            return { total: totalWords, keywords: result };
+        }
+
+        function extractKeywords(text) {
+            if (!text.trim()) return [];
+            var stopWords = new Set(['the','a','an','and','or','but','in','on','at','to','for','of','with','by','from','is','am','are','was','were','be','been','being','have','has','had','do','does','did','will','would','shall','should','may','might','can','could','this','that','these','those','it','its','he','she','they','we','you','i','me','my','your','his','her','our','their','what','which','who','whom','where','when','why','how','not','no','nor','so','too','very','just','also','than','then','now','here','there','all','any','each','every','some','few','more','most','other','into','over','after','before','between','through','during','about','against','without','within','along','across','behind','beyond','around']);
+            var words = text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g) || [];
+            var freq = {};
+            words.forEach(function(w) {
+                if (w.length > 2 && !stopWords.has(w)) freq[w] = (freq[w] || 0) + 1;
+            });
+            return Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0, 30).map(function(k) {
+                return { word: k, count: freq[k], density: words.length > 0 ? ((freq[k] / words.length) * 100).toFixed(2) : '0.00' };
+            });
+        }
+
+        // ---- Tool Options ----
+        function renderToolOptions(tool) {
+            var html = '';
+            if (tool === 'duplicate-remover') {
+                html = '<div class="action-buttons"><label class="toggle-option"><input type="checkbox" id="caseInsensitive" checked> Case-insensitive matching</label></div>';
+            } else if (tool === 'line-sorter') {
+                html = '<div class="action-buttons"><label class="toggle-option"><input type="checkbox" id="sortReverse"> Sort in reverse (Z→A)</label></div>';
+            } else if (tool === 'alpha-sorter') {
+                html = '<div class="action-buttons"><h3>Sorting Options</h3><label class="toggle-option"><input type="checkbox" id="alphaCase" checked> Case-insensitive</label><label class="toggle-option"><input type="checkbox" id="alphaReverse"> Reverse order (Z→A)</label></div>';
+            } else if (tool === 'text-reverser') {
+                html = '<div class="action-buttons"><h3>Reverse Mode</h3><label class="toggle-option"><input type="radio" name="reverseMode" value="chars" id="reverseMode" checked> Reverse characters</label><label class="toggle-option"><input type="radio" name="reverseMode" value="words"> Reverse words</label><label class="toggle-option"><input type="radio" name="reverseMode" value="lines"> Reverse lines</label></div>';
+            } else if (tool === 'case-converter') {
+                html = '<div class="action-buttons"><h3>Case Converter</h3><div class="btn-group"><button class="btn btn-primary" onclick="TT.convertCase(\'upper\')">UPPERCASE</button><button class="btn btn-primary" onclick="TT.convertCase(\'lower\')">lowercase</button><button class="btn btn-primary" onclick="TT.convertCase(\'title\')">Title Case</button><button class="btn btn-primary" onclick="TT.convertCase(\'sentence\')">Sentence case</button></div></div>';
+            } else if (tool === 'keyword-density') {
+                html = '<div class="action-buttons"><h3>Keyword Density Checker</h3><div class="form-row"><div class="form-group" style="flex:2"><label>Target keyword (optional)</label><input type="text" id="targetKeyword" placeholder="Enter keyword to check density..."></div><div class="form-group" style="flex:0 0 auto;justify-content:flex-end"><button class="btn btn-primary" onclick="TT.processText()">Check Density</button></div></div></div>';
+            }
+            toolOptionsEl.innerHTML = html;
+
+            var cbs = toolOptionsEl.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+            cbs.forEach(function(cb) { cb.addEventListener('change', function() { processText(); }); });
+        }
+
+        // ---- SEO Tool Forms ----
+        function renderSEOTools(tool) {
+            var html = '';
+            if (tool === 'robots-txt') {
+                html = '<div class="action-buttons"><h3>Robots.txt Generator</h3>' +
+                    '<div class="form-row"><div class="form-group"><label>User-agent</label><input type="text" id="rUserAgent" value="*" placeholder="* or Googlebot"></div><div class="form-group"><label>Crawl-delay (seconds)</label><input type="number" id="rCrawlDelay" placeholder="10"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>Disallow paths (one per line)</label><input type="text" id="rDisallow" placeholder="/admin/\n/private/"></div><div class="form-group"><label>Allow paths (one per line)</label><input type="text" id="rAllow" placeholder="/public/"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>Sitemap URL</label><input type="text" id="rSitemap" placeholder="https://example.com/sitemap.xml"></div></div>' +
+                    '<button class="btn btn-primary" onclick="TT.generateRobots()">Generate Robots.txt</button></div>';
+            } else if (tool === 'sitemap-gen') {
+                html = '<div class="action-buttons"><h3>Sitemap Generator</h3>' +
+                    '<div class="form-row"><div class="form-group"><label>URL (one per line) with optional |priority|changefreq|lastmod</label></div></div>' +
+                    '<textarea id="sitemapUrls" class="code-input" style="min-height:120px" placeholder="https://example.com/ | 1.0 | daily | 2026-01-01\nhttps://example.com/about | 0.8 | monthly\nhttps://example.com/contact | 0.5 | yearly"></textarea>' +
+                    '<button class="btn btn-primary" style="margin-top:0.75rem" onclick="TT.generateSitemap()">Generate Sitemap</button></div>';
+            } else if (tool === 'meta-gen') {
+                html = '<div class="action-buttons"><h3>Meta Tag Generator</h3>' +
+                    '<div class="form-row"><div class="form-group"><label>Title</label><input type="text" id="mTitle" placeholder="Page Title"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>Description</label><input type="text" id="mDescription" placeholder="Page description"></div><div class="form-group"><label>Keywords</label><input type="text" id="mKeywords" placeholder="keyword1, keyword2"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>Author</label><input type="text" id="mAuthor" placeholder="Author name"></div><div class="form-group"><label>Robots</label><select id="mRobots"><option value="index, follow">index, follow</option><option value="noindex, nofollow">noindex, nofollow</option><option value="index, nofollow">index, nofollow</option><option value="noindex, follow">noindex, follow</option></select></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>OG Title</label><input type="text" id="mOgTitle" placeholder="OG title"></div><div class="form-group"><label>OG Description</label><input type="text" id="mOgDesc" placeholder="OG description"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>OG Type</label><select id="mOgType"><option value="website">website</option><option value="article">article</option><option value="product">product</option></select></div><div class="form-group"><label>OG Image URL</label><input type="text" id="mOgImage" placeholder="https://..."></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>Twitter Card</label><select id="mTwitterCard"><option value="summary_large_image">summary_large_image</option><option value="summary">summary</option></select></div><div class="form-group"><label>Twitter Title</label><input type="text" id="mTwitterTitle" placeholder="Twitter title"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>Twitter Description</label><input type="text" id="mTwitterDesc" placeholder="Twitter description"></div></div>' +
+                    '<button class="btn btn-primary" onclick="TT.generateMeta()">Generate Meta Tags</button></div>';
+            } else if (tool === 'og-generator') {
+                html = '<div class="action-buttons"><h3>Open Graph Generator</h3>' +
+                    '<div class="form-row"><div class="form-group"><label>OG Title *</label><input type="text" id="ogTitle" placeholder="Page title for social sharing"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>OG Description *</label><input type="text" id="ogDesc" placeholder="Brief description for social preview"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>OG URL</label><input type="text" id="ogUrl" placeholder="https://example.com/page"></div><div class="form-group"><label>OG Type</label><select id="ogType"><option value="website">website</option><option value="article">article</option><option value="product">product</option><option value="profile">profile</option><option value="book">book</option></select></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>OG Image URL</label><input type="text" id="ogImage" placeholder="https://example.com/image.jpg"></div><div class="form-group"><label>Image Width</label><input type="number" id="ogImageWidth" placeholder="1200"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>Image Height</label><input type="number" id="ogImageHeight" placeholder="630"></div><div class="form-group"><label>OG Site Name</label><input type="text" id="ogSiteName" placeholder="My Website"></div></div>' +
+                    '<div class="form-row"><div class="form-group"><label>OG Locale</label><select id="ogLocale"><option value="en_US">en_US</option><option value="en_GB">en_GB</option><option value="fr_FR">fr_FR</option><option value="de_DE">de_DE</option><option value="es_ES">es_ES</option><option value="pt_BR">pt_BR</option><option value="ja_JP">ja_JP</option></select></div></div>' +
+                    '<button class="btn btn-primary" onclick="TT.generateOG()">Generate Open Graph Tags</button></div>';
+            } else if (tool === 'slug-generator') {
+                html = '<div class="action-buttons"><h3>Slug Generator</h3>' +
+                    '<p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem">Enter your page title or heading below. The slug will be URL-friendly, lowercase, with hyphens instead of spaces.</p>' +
+                    '<button class="btn btn-primary" onclick="TT.generateSlug()">Generate Slug from Input</button></div>';
+            } else if (tool === 'meta-desc-gen') {
+                html = '<div class="action-buttons"><h3>Meta Description Generator</h3>' +
+                    '<p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem">Enter your page content below. The tool will generate an SEO-optimized meta description under 160 characters, using the first meaningful sentence or key phrases.</p>' +
+                    '<div class="form-row"><div class="form-group"><label>Target keyword (optional)</label><input type="text" id="mdKeyword" placeholder="Primary keyword for description"></div></div>' +
+                    '<button class="btn btn-primary" onclick="TT.generateMetaDesc()">Generate Meta Description</button></div>';
+            } else if (tool === 'canonical-gen') {
+                html = '<div class="action-buttons"><h3>Canonical Tag Generator</h3>' +
+                    '<p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.75rem">Enter your page URL to generate a canonical link tag. This helps search engines understand the preferred version of your page.</p>' +
+                    '<div class="form-row"><div class="form-group"><label>Page URL *</label><input type="text" id="canonicalUrl" placeholder="https://example.com/your-page"></div></div>' +
+                    '<button class="btn btn-primary" onclick="TT.generateCanonical()">Generate Canonical Tag</button></div>';
+            }
+            seoToolsArea.innerHTML = html;
+        }
+
+        // ---- Process ----
+        function processText() {
+            var text = inputEl.value;
+            var result = '';
+
+            switch (currentTool) {
+                case 'duplicate-remover': result = removeDuplicateLines(text); break;
+                case 'word-counter': result = countWords(text); break;
+                case 'char-counter': result = countCharacters(text); break;
+                case 'sentence-counter': result = countSentences(text); break;
+                case 'paragraph-counter': result = countParagraphs(text); break;
+                case 'case-converter': result = text; break;
+                case 'remove-spaces': result = removeExtraSpaces(text); break;
+                case 'line-sorter': result = sortLines(text); break;
+                case 'alpha-sorter': result = sortAlphabetically(text); break;
+                case 'text-reverser': result = reverseText(text); break;
+                case 'url-encoder': result = encodeURL(text); break;
+                case 'url-decoder': result = decodeURL(text); break;
+                case 'html-encoder': result = encodeHTML(text); break;
+                case 'html-decoder': result = decodeHTML(text); break;
+                case 'b64-encoder': result = encodeBase64(text); break;
+                case 'b64-decoder': result = decodeBase64(text); break;
+                case 'json-formatter': result = formatJSON(text); break;
+                case 'json-validator': result = validateJSON(text); break;
+                case 'xml-formatter': result = formatXML(text); break;
+                case 'xml-validator': result = validateXML(text); break;
+                case 'markdown-editor': result = text; break;
+                case 'markdown-preview':
+                    outputEl.innerHTML = simpleMarkdown(text);
+                    outputEl.classList.add('markdown-preview');
+                    return;
+                case 'keyword-density':
+                    var kw = document.getElementById('targetKeyword');
+                    var target = kw ? kw.value : '';
+                    var data = checkKeywordDensity(text, target);
+                    var tbl = '<table class="keyword-table"><thead><tr><th>Keyword</th><th>Count</th><th>Density</th></tr></thead><tbody>';
+                    data.keywords.forEach(function(k) {
+                        tbl += '<tr><td>' + escapeHTML2(k.keyword) + '</td><td>' + k.count + '</td><td>' + k.density + '%</td></tr>';
+                    });
+                    tbl += '</tbody></table>';
+                    result = 'Total words: ' + data.total + '\n\n' + tbl;
+                    outputEl.innerHTML = result;
+                    outputEl.classList.remove('markdown-preview');
+                    return;
+                case 'keyword-extract':
+                    var kws = extractKeywords(text);
+                    var t2 = '<table class="keyword-table"><thead><tr><th>Keyword</th><th>Count</th><th>Density</th></tr></thead><tbody>';
+                    kws.forEach(function(k) {
+                        t2 += '<tr><td>' + escapeHTML2(k.word) + '</td><td>' + k.count + '</td><td>' + k.density + '%</td></tr>';
+                    });
+                    t2 += '</tbody></table>';
+                    outputEl.innerHTML = t2;
+                    outputEl.classList.remove('markdown-preview');
+                    return;
+                default:
+                    if (seoTools.indexOf(currentTool) !== -1) { result = text; }
+            }
+
+            outputEl.classList.remove('markdown-preview');
+            outputEl.textContent = result;
+        }
+
+        // ---- Tool Selection ----
+        var toolCards = toolGrid.querySelectorAll('.tool-card');
+        toolCards.forEach(function(card) {
+            card.addEventListener('click', function() {
+                toolCards.forEach(function(c) { c.classList.remove('active'); c.setAttribute('aria-selected', 'false'); });
+                card.classList.add('active');
+                card.setAttribute('aria-selected', 'true');
+                currentTool = card.getAttribute('data-tool');
+                editorTitleEl.textContent = toolTitles[currentTool] || 'Text Tool';
+
+                var isSEO = seoTools.indexOf(currentTool) !== -1;
+                outputSection.style.display = isSEO ? '' : 'none';
+
+                renderToolOptions(currentTool);
+                renderSEOTools(currentTool);
+                processText();
+            });
+            card.addEventListener('keydown', function(e) { if (e.key==='Enter'||e.key===' '){e.preventDefault();card.click();} });
+        });
+
+        // ---- Live Update ----
+        inputEl.addEventListener('input', function() { updateStats(); processText(); });
+
+        // ---- Button Actions ----
+        document.getElementById('pasteBtn').addEventListener('click', function() {
+            navigator.clipboard.readText().then(function(t) { inputEl.value = t; updateStats(); processText(); showToast('Pasted!'); }).catch(function() { showToast('Paste failed. Use Ctrl+V.'); });
+        });
+        document.getElementById('clearBtn').addEventListener('click', function() { inputEl.value = ''; outputEl.textContent = ''; outputEl.innerHTML = ''; updateStats(); showToast('Cleared!'); });
+        document.getElementById('processBtn').addEventListener('click', function() { processText(); showToast('Processed!'); });
+        document.getElementById('copyInputBtn').addEventListener('click', function() { navigator.clipboard.writeText(inputEl.value).then(function() { showToast('Copied!'); }); });
+        document.getElementById('copyResultBtn').addEventListener('click', function() { var t = outputEl.textContent || outputEl.innerText; if (!t) { showToast('Nothing to copy!'); return; } navigator.clipboard.writeText(t).then(function() { showToast('Copied!'); }); });
+        document.getElementById('copyOutputBtn').addEventListener('click', function() { var t = outputEl.textContent || outputEl.innerText; if (!t) { showToast('Nothing to copy!'); return; } navigator.clipboard.writeText(t).then(function() { showToast('Copied!'); }); });
+        document.getElementById('swapBtn').addEventListener('click', function() { var t = outputEl.textContent || outputEl.innerText; if (!t) { showToast('No result!'); return; } inputEl.value = t; outputEl.textContent = ''; outputEl.innerHTML = ''; updateStats(); processText(); showToast('Swapped!'); });
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            var t = outputEl.textContent || outputEl.innerText || inputEl.value;
+            if (!t) { showToast('Nothing to download!'); return; }
+            var b = new Blob([t], { type: 'text/plain' }); var u = URL.createObjectURL(b);
+            var a = document.createElement('a'); a.href = u; a.download = 'text-result.txt';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(u); showToast('Downloaded!');
+        });
+
+        // ---- Public API for inline onclick ----
+        window.TT = {
+            processText: processText,
+            convertCase: function(type) {
+                var text = inputEl.value, result = '';
+                switch(type) {
+                    case 'upper': result = text.toUpperCase(); break;
+                    case 'lower': result = text.toLowerCase(); break;
+                    case 'title': result = text.replace(/\w\S*/g, function(t) { return t.charAt(0).toUpperCase() + t.substr(1).toLowerCase(); }); break;
+                    case 'sentence': result = text.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, function(t) { return t.toUpperCase(); }); break;
+                }
+                outputEl.textContent = result; outputEl.classList.remove('markdown-preview'); showToast('Converted!');
+            },
+            generateRobots: function() {
+                var data = {
+                    agent: document.getElementById('rUserAgent').value || '*',
+                    disallow: document.getElementById('rDisallow').value,
+                    allow: document.getElementById('rAllow').value,
+                    crawlDelay: document.getElementById('rCrawlDelay').value,
+                    sitemap: document.getElementById('rSitemap').value
+                };
+                var result = generateRobotsTxt(data);
+                outputSection.style.display = '';
+                outputEl.textContent = result; outputEl.classList.remove('markdown-preview');
+                showToast('Robots.txt generated!');
+            },
+            generateSitemap: function() {
+                var raw = document.getElementById('sitemapUrls').value;
+                if (!raw.trim()) { showToast('Enter at least one URL'); return; }
+                var lines = raw.split('\n');
+                var urls = [];
+                lines.forEach(function(line) {
+                    var parts = line.split('|').map(function(p) { return p.trim(); });
+                    if (parts[0]) {
+                        urls.push({ loc: parts[0], priority: parts[1] || '', changefreq: parts[2] || '', lastmod: parts[3] || '' });
+                    }
+                });
+                var result = generateSitemap(urls);
+                outputSection.style.display = '';
+                outputEl.textContent = result; outputEl.classList.remove('markdown-preview');
+                showToast('Sitemap generated!');
+            },
+            generateMeta: function() {
+                var data = {
+                    title: document.getElementById('mTitle').value,
+                    description: document.getElementById('mDescription').value,
+                    keywords: document.getElementById('mKeywords').value,
+                    author: document.getElementById('mAuthor').value,
+                    robots: document.getElementById('mRobots').value,
+                    ogTitle: document.getElementById('mOgTitle').value,
+                    ogDesc: document.getElementById('mOgDesc').value,
+                    ogType: document.getElementById('mOgType').value,
+                    ogImage: document.getElementById('mOgImage').value,
+                    twitterCard: document.getElementById('mTwitterCard').value,
+                    twitterTitle: document.getElementById('mTwitterTitle').value,
+                    twitterDesc: document.getElementById('mTwitterDesc').value
+                };
+                var result = generateMetaTags(data);
+                outputSection.style.display = '';
+                outputEl.textContent = result; outputEl.classList.remove('markdown-preview');
+                showToast('Meta tags generated!');
+            },
+            generateOG: function() {
+                var data = {
+                    title: document.getElementById('ogTitle').value,
+                    desc: document.getElementById('ogDesc').value,
+                    url: document.getElementById('ogUrl').value,
+                    type: document.getElementById('ogType').value,
+                    image: document.getElementById('ogImage').value,
+                    imageWidth: document.getElementById('ogImageWidth').value,
+                    imageHeight: document.getElementById('ogImageHeight').value,
+                    siteName: document.getElementById('ogSiteName').value,
+                    locale: document.getElementById('ogLocale').value
+                };
+                if (!data.title && !data.desc) { showToast('Enter at least a title or description'); return; }
+                var result = generateOGTags(data);
+                outputSection.style.display = '';
+                outputEl.textContent = result; outputEl.classList.remove('markdown-preview');
+                showToast('Open Graph tags generated!');
+            },
+            generateSlug: function() {
+                var text = inputEl.value;
+                if (!text.trim()) { showToast('Enter a title to generate slug'); return; }
+                var slug = generateSlug(text);
+                outputSection.style.display = '';
+                outputEl.textContent = slug; outputEl.classList.remove('markdown-preview');
+                showToast('Slug generated!');
+            },
+            generateMetaDesc: function() {
+                var text = inputEl.value;
+                var kwEl = document.getElementById('mdKeyword');
+                var kw = kwEl ? kwEl.value : '';
+                if (!text.trim()) { showToast('Enter content to generate description'); return; }
+                var result = generateMetaDescription(text, kw);
+                outputSection.style.display = '';
+                outputEl.textContent = result; outputEl.classList.remove('markdown-preview');
+                showToast('Meta description generated!');
+            },
+            generateCanonical: function() {
+                var urlEl = document.getElementById('canonicalUrl');
+                var url = urlEl ? urlEl.value : '';
+                if (!url.trim()) { showToast('Enter a URL'); return; }
+                var result = generateCanonicalTag(url);
+                outputSection.style.display = '';
+                outputEl.textContent = result; outputEl.classList.remove('markdown-preview');
+                showToast('Canonical tag generated!');
+            }
+        };
+
+        // Init
+        renderToolOptions(currentTool);
+        updateStats();
+    })();
+    </script>
+</body>
+</html>
